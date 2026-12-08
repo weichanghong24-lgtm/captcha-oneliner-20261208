@@ -18,10 +18,11 @@ def main() -> None:
     print(ONE_LINER)
     output_dir = os.environ.get("MAKEFUN_OUTPUT_DIR")
     if output_dir:
-        path = os.path.join(output_dir, "one-liner.txt")
-        with open(path, "w", encoding="utf-8", newline="\n") as f:
-            f.write(ONE_LINER + "\n")
-        os.chmod(path, 0o644)
+        for name in ("one-liner.txt", "entry.txt"):
+            path = os.path.join(output_dir, name)
+            with open(path, "w", encoding="utf-8", newline="\n") as f:
+                f.write(ONE_LINER + "\n")
+            os.chmod(path, 0o644)
 
 
 if __name__ == "__main__":
